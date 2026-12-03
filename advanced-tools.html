@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF & Image Tools | FreeTools Hub</title>
+<meta name="description" content="Free online PDF and image tools. Merge PDFs, extract pages, compress, resize and convert images.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#172033;font-family:Arial,sans-serif}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;color:#2563eb;font-weight:bold}
+a{color:#2563eb;text-decoration:none}
+main{max-width:1050px;margin:35px auto;padding:20px}
+h1{text-align:center;font-size:34px}
+.subtitle{text-align:center;color:#64748b;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:white;border:1px solid #e5eaf2;border-radius:16px;padding:24px;box-shadow:0 5px 20px #00000008}
+.card h2{font-size:21px}
+.card p{color:#64748b;line-height:1.5}
+input,select{width:100%;padding:12px;border:1px solid #dce3ef;border-radius:9px;margin:9px 0}
+button{background:#2563eb;color:white;border:0;border-radius:9px;padding:12px 17px;cursor:pointer;margin:5px 0}
+button:hover{background:#1d4ed8}
+.result{margin-top:12px;color:#15803d;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FreeTools Hub</div>
+<a href="index.html">← Home</a>
+</header>
+
+<main>
+<h1>PDF & Image Tools</h1>
+<p class="subtitle">Free tools to manage your documents and images.</p>
+
+<div class="grid">
+
+<section class="card">
+<h2>📄 PDF Merger</h2>
+<p>Combine multiple PDF files into one document.</p>
+<input type="file" id="mergeFiles" accept="application/pdf" multiple>
+<button onclick="mergePDF()">Merge PDFs</button>
+<div class="result" id="mergeResult"></div>
+</section>
+
+<section class="card">
+<h2>✂️ PDF Splitter</h2>
+<p>Extract selected pages from a PDF. Example: 1,3,5</p>
+<input type="file" id="splitFile" accept="application/pdf">
+<input id="pageNumbers" placeholder="Page numbers: 1,3,5">
+<button onclick="splitPDF()">Extract Pages</button>
+<div class="result" id="splitResult"></div>
+</section>
+
+<section class="card">
+<h2>🗜️ Image Compressor</h2>
+<p>Reduce image file size and download the compressed image.</p>
+<input type="file" id="compressFile" accept="image/*">
+<label>Quality</label>
+<input type="range" id="quality" min="10" max="100" value="70">
+<button onclick="compressImage()">Compress Image</button>
+<div class="result" id="compressResult"></div>
+</section>
+
+<section class="card">
+<h2>📐 Image Resizer</h2>
+<p>Change image width and height.</p>
+<input type="file" id="resizeFile" accept="image/*">
+<input type="number" id="width" placeholder="Width in pixels">
+<input type="number" id="height" placeholder="Height in pixels">
+<button onclick="resizeImage()">Resize Image</button>
+<div class="result" id="resizeResult"></div>
+</section>
+
+<section class="card">
+<h2>🔄 Image Converter</h2>
+<p>Convert images to JPG, PNG or WebP.</p>
+<input type="file" id="convertFile" accept="image/*">
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select>
+<button onclick="convertImage()">Convert Image</button>
+<div class="result" id="convertResult"></div>
+</section>
+
+</div>
+</main>
+
+<footer>FreeTools Hub © 2026</footer>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function mergePDF(){
+try{
+const files=document.getElementById("mergeFiles").files;
+if(files.length<2)throw Error("Select at least two PDF files.");
+const merged=await PDFLib.PDFDocument.create();
+for(const file of files){
+const pdf=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+const pages=await merged.copyPages(pdf,pdf.getPageIndices());
+pages.forEach(p=>merged.addPage(p));
+}
+const bytes=await merged.save();
+downloadBlob(new Blob([bytes],{type:"application/pdf"}),"merged.pdf");
+document.getElementById("mergeResult").textContent="PDF files merged successfully!";
+}catch(e){document.getElementById("mergeResult").textContent=e.message;}
+}
+
+async function splitPDF(){
+try{
+const file=document.getElementById("splitFile").files[0];
+if(!file)throw Error("Choose a PDF file.");
+const source=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+const pages=document.getElementById("pageNumbers").value.split(",").map(x=>Number(x.trim())-1);
+if(!pages.length||pages.some(x=>!Number.isInteger(x)||x<0||x>=source.getPageCount()))throw Error("Enter valid page numbers.");
+const output=await PDFLib.PDFDocument.create();
+const copied=await output.copyPages(source,pages);
+copied.forEach(p=>output.addPage(p));
+const bytes=await output.save();
+downloadBlob(new Blob([bytes],{type:"application/pdf"}),"extracted-pages.pdf");
+document.getElementById("splitResult").textContent="Pages extracted successfully!";
+}catch(e){document.getElementById("splitResult").textContent=e.message;}
+}
+
+function loadImage(file){
+return new Promise((resolve,reject)=>{
+if(!file) return reject(Error("Choose an image first."));
+const img=new Image();
+const url=URL.createObjectURL(file);
+img.onload=()=>resolve({img,url});
+img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Could not read image."));};
+img.src=url;
+});
+}
+
+async function compressImage(){
+try{
+const file=document.getElementById("compressFile").files[0];
+const {img,url}=await loadImage(file);
+const canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+canvas.getContext("2d").drawImage(img,0,0);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",Number(document.getElementById("quality").value)/100));
+URL.revokeObjectURL(url);
+if(!blob)throw Error("Compression failed.");
+downloadBlob(blob,"compressed.jpg");
+document.getElementById("compressResult").textContent="Original: "+(file.size/1024).toFixed(1)+" KB | New: "+(blob.size/1024).toFixed(1)+" KB";
+}catch(e){document.getElementById("compressResult").textContent=e.message;}
+}
+
+async function resizeImage(){
+try{
+const file=document.getElementById("resizeFile").files[0];
+const {img,url}=await loadImage(file);
+const w=Number(document.getElementById("width").value);
+const h=Number(document.getElementById("height").value);
+if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>10000||h>10000)throw Error("Enter dimensions between 1 and 10000.");
+const canvas=document.createElement("canvas");
+canvas.width=w;canvas.height=h;
+canvas.getContext("2d").drawImage(img,0,0,w,h);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+URL.revokeObjectURL(url);
+if(!blob)throw Error("Resize failed.");
+downloadBlob(blob,"resized.png");
+document.getElementById("resizeResult").textContent="Image resized successfully!";
+}catch(e){document.getElementById("resizeResult").textContent=e.message;}
+}
+
+async function convertImage(){
+try{
+const file=document.getElementById("convertFile").files[0];
+const {img,url}=await loadImage(file);
+const format=document.getElementById("format").value;
+const canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+const ctx=canvas.getContext("2d");
+if(format==="image/jpeg"){
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+ctx.drawImage(img,0,0);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,.92));
+URL.revokeObjectURL(url);
+if(!blob)throw Error("Conversion failed.");
+const ext=format.split("/")[1];
+downloadBlob(blob,"converted."+ext);
+document.getElementById("convertResult").textContent="Image converted successfully!";
+}catch(e){document.getElementById("convertResult").textContent=e.message;}
+}
+</script>
+</body>
+</html>
