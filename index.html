@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FreeTools Hub offers free online PDF, image, text, calculator and developer tools.">
+<title>FreeTools Hub - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f8fc;color:#172033}
+header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7eaf0}
+.logo{font-size:25px;font-weight:bold;color:#2563eb}
+nav a{margin-left:20px;text-decoration:none;color:#334155}
+.hero{text-align:center;padding:75px 20px 45px;background:linear-gradient(135deg,#eaf2ff,#fff)}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{color:#64748b;font-size:18px}
+.search{width:min(520px,90%);padding:16px;border:1px solid #dce3ef;border-radius:12px;font-size:16px;margin-top:20px}
+.container{max-width:1150px;margin:45px auto;padding:0 20px}
+.section-title{font-size:25px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tool{background:#fff;padding:25px;border-radius:15px;border:1px solid #e8edf5;transition:.2s}
+.tool:hover{transform:translateY(-5px);box-shadow:0 8px 25px #17203312}
+.tool .icon{font-size:32px}
+.tool h3{margin:15px 0 8px}
+.tool p{color:#64748b;line-height:1.5}
+.tool a{display:inline-block;margin-top:12px;color:#2563eb;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:30px;background:#fff;color:#64748b;margin-top:60px}
+@media(max-width:600px){header{padding:16px;flex-wrap:wrap;gap:12px}nav a{margin-left:8px;font-size:13px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FreeTools Hub</div>
+<nav>
+<a href="#">Home</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>All Your Free Tools in One Place</h1>
+<p>Simple, fast and powerful online tools. No registration required.</p>
+<input class="search" id="search" placeholder="Search for a tool..." oninput="filterTools()">
+</section>
+
+<main class="container" id="tools">
+<h2 class="section-title">Explore Our Free Tools</h2>
+<div class="grid" id="toolGrid">
+<div class="tool"><div class="icon">📝</div><h3>Word Counter</h3><p>Count words and characters in your text.</p><a href="tools.html#word-counter">Use Tool →</a></div>
+<div class="tool"><div class="icon">🔠</div><h3>Text Case Converter</h3><p>Convert text to uppercase or lowercase.</p><a href="tools.html#text-case">Use Tool →</a></div>
+<div class="tool"><div class="icon">🔢</div><h3>Percentage Calculator</h3><p>Calculate percentages quickly.</p><a href="tools.html#percentage">Use Tool →</a></div>
+<div class="tool"><div class="icon">📏</div><h3>Length Converter</h3><p>Convert meters, kilometers and more.</p><a href="tools.html#length">Use Tool →</a></div>
+<div class="tool"><div class="icon">💱</div><h3>Temperature Converter</h3><p>Convert Celsius and Fahrenheit.</p><a href="tools.html#temperature">Use Tool →</a></div>
+<div class="tool"><div class="icon">🧮</div><h3>Calculator</h3><p>Perform basic mathematical calculations.</p><a href="tools.html#calculator">Use Tool →</a></div>
+<div class="tool"><div class="icon">🔐</div><h3>Password Generator</h3><p>Generate strong random passwords.</p><a href="tools.html#password">Use Tool →</a></div>
+<div class="tool"><div class="icon">📅</div><h3>Age Calculator</h3><p>Calculate your age from your birth date.</p><a href="tools.html#age">Use Tool →</a></div>
+<div class="tool"><div class="icon">📄</div><h3>JSON Formatter</h3><p>Discover tools for working with PDF files.</p><a href="tools.html#json">Use Tool →</a></div>
+<div class="tool"><div class="icon">🖼️</div><h3>Word Counter</h3><p>Count words and characters in your text.</p><a href="tools.html#word-counter">Use Tool →</a></div>
+</div>
+</main>
+
+<footer id="about">
+<h3>FreeTools Hub</h3>
+<p>Free online tools for everyone.</p>
+<p>© 2026 FreeTools Hub. All rights reserved.</p>
+<p>
+<a href="about.html">About Us</a> |
+<a href="contact.html">Contact Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms of Service</a>
+</p>
+</footer>
+
+<script>
+function filterTools(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool').forEach(tool=>{
+tool.style.display=tool.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeTools Hub - Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#2563eb}
+a{color:#2563eb;text-decoration:none}
+main{max-width:850px;margin:45px auto;padding:20px}
+.card{background:white;padding:30px;border-radius:16px;box-shadow:0 5px 25px #0000000b}
+h1{font-size:30px}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce2ed;border-radius:9px;font-size:16px;margin-bottom:10px}
+textarea{min-height:130px;resize:vertical}
+button{padding:12px 18px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:15px;cursor:pointer;margin:5px 3px}
+button.secondary{background:#64748b}
+.result{background:#eff6ff;padding:15px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere}
+.back{display:inline-block;margin-bottom:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FreeTools Hub</div>
+<a href="index.html">Home</a>
+</header>
+<main>
+<a class="back" href="index.html">← Back to Home</a>
+<div class="card">
+<h1 id="title">Free Online Tool</h1>
+<p id="description">Simple and free online tool.</p>
+<div id="app"></div>
+</div>
+</main>
+<script>
+const tools = {
+"word-counter":["Word Counter","Count words and characters in your text."],
+"text-case":["Text Case Converter","Convert text to different letter cases."],
+"percentage":["Percentage Calculator","Calculate percentages easily."],
+"length":["Length Converter","Convert different units of length."],
+"temperature":["Temperature Converter","Convert Celsius, Fahrenheit and Kelvin."],
+"calculator":["Calculator","Perform basic calculations."],
+"password":["Password Generator","Generate a secure random password."],
+"age":["Age Calculator","Calculate your age from your birth date."],
+"bmi":["BMI Calculator","Calculate your body mass index."],
+"json":["JSON Formatter","Format and validate JSON data."]
+};
+
+const id=location.hash.slice(1);
+const tool=tools[id] || tools["word-counter"];
+document.title=tool[0]+" | FreeTools Hub";
+document.getElementById("title").textContent=tool[0];
+document.getElementById("description").textContent=tool[1];
+
+const app=document.getElementById("app");
+const field=(label,id,type="text",placeholder="")=>
+`<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;
+const result=(value)=>`<div class="result" id="result">${value}</div>`;
+
+if(id==="word-counter"){
+app.innerHTML=`<label>Your Text</label><textarea id="txt" placeholder="Type or paste your text here..."></textarea>
+<p id="stats">Words: 0 | Characters: 0 | Sentences: 0</p>
+<button onclick="clearText()">Clear</button>`;
+document.getElementById("txt").oninput=()=>{
+let t=document.getElementById("txt").value;
+let words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById("stats").textContent=
+`Words: ${words} | Characters: ${t.length} | Sentences: ${t.trim()?t.split(/[.!?]+/).filter(x=>x.trim()).length:0}`;
+};
+}else if(id==="text-case"){
+app.innerHTML=`<label>Your Text</label><textarea id="txt"></textarea>
+<button onclick="convert('upper')">UPPERCASE</button>
+<button onclick="convert('lower')">lowercase</button>
+<button onclick="convert('title')">Title Case</button>
+<button onclick="convert('sentence')">Sentence case</button>
+${result("")}`;
+}else if(id==="percentage"){
+app.innerHTML=`${field("Percentage (%)","p","number","20")}
+${field("Number","n","number","150")}
+<button onclick="calcPercent()">Calculate</button>${result("")}`;
+}else if(id==="length"){
+app.innerHTML=`${field("Value","v","number","1")}
+<label>From</label><select id="from"><option value="m">Meters</option><option value="km">Kilometers</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option><option value="mi">Miles</option><option value="ft">Feet</option><option value="in">Inches</option></select>
+<label>To</label><select id="to"><option value="km">Kilometers</option><option value="m">Meters</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option><option value="mi">Miles</option><option value="ft">Feet</option><option value="in">Inches</option></select>
+<button onclick="convertLength()">Convert</button>${result("")}`;
+}else if(id==="temperature"){
+app.innerHTML=`${field("Temperature","v","number","25")}
+<label>From</label><select id="from"><option>Celsius</option><option>Fahrenheit</option><option>Kelvin</option></select>
+<label>To</label><select id="to"><option>Fahrenheit</option><option>Celsius</option><option>Kelvin</option></select>
+<button onclick="convertTemp()">Convert</button>${result("")}`;
+}else if(id==="calculator"){
+app.innerHTML=`${field("First Number","a","number","10")}
+${field("Second Number","b","number","5")}
+<label>Operation</label><select id="op"><option value="+">Addition (+)</option><option value="-">Subtraction (-)</option><option value="*">Multiplication (×)</option><option value="/">Division (÷)</option></select>
+<button onclick="calculate()">Calculate</button>${result("")}`;
+}else if(id==="password"){
+app.innerHTML=`${field("Password Length","len","number","16")}
+<label><input type="checkbox" id="nums" checked style="width:auto"> Include numbers</label>
+<label><input type="checkbox" id="symbols" checked style="width:auto"> Include symbols</label>
+<button onclick="generatePassword()">Generate Password</button>
+${result("")}<button class="secondary" onclick="copyResult()">Copy</button>`;
+}else if(id==="age"){
+app.innerHTML=`${field("Date of Birth","dob","date")}
+<button onclick="calculateAge()">Calculate Age</button>${result("")}`;
+}else if(id==="bmi"){
+app.innerHTML=`${field("Weight (kg)","weight","number","70")}
+${field("Height (cm)","height","number","175")}
+<button onclick="calculateBMI()">Calculate BMI</button>${result("")}`;
+}else if(id==="json"){
+app.innerHTML=`<label>Paste JSON</label><textarea id="txt" placeholder='{"name":"Yasser"}'></textarea>
+<button onclick="formatJSON()">Format JSON</button>
+<button class="secondary" onclick="minifyJSON()">Minify JSON</button>
+${result("")}`;
+}else{
+app.innerHTML="<p>Tool not found.</p>";
+}
+
+function show(x){document.getElementById("result").textContent=x;}
+function clearText(){document.getElementById("txt").value="";document.getElementById("stats").textContent="Words: 0 | Characters: 0 | Sentences: 0";}
+function convert(type){
+let t=document.getElementById("txt").value;
+if(type==="upper")t=t.toUpperCase();
+if(type==="lower")t=t.toLowerCase();
+if(type==="title")t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+if(type==="sentence")t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
+show(t);
+}
+function calcPercent(){
+let p=Number(document.getElementById("p").value),n=Number(document.getElementById("n").value);
+show((p*n/100).toLocaleString()+" ("+p+"% of "+n+")");
+}
+function convertLength(){
+let factors={m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254};
+let v=Number(document.getElementById("v").value);
+let a=document.getElementById("from").value,b=document.getElementById("to").value;
+show((v*factors[a]/factors[b]).toLocaleString(undefined,{maximumFractionDigits:8})+" "+b);
+}
+function convertTemp(){
+let v=Number(document.getElementById("v").value);
+let a=document.getElementById("from").value,b=document.getElementById("to").value;
+let c=a==="Celsius"?v:a==="Fahrenheit"?(v-32)*5/9:v-273.15;
+let out=b==="Celsius"?c:b==="Fahrenheit"?c*9/5+32:c+273.15;
+show(out.toFixed(2)+" "+b);
+}
+function calculate(){
+let a=Number(document.getElementById("a").value),b=Number(document.getElementById("b").value);
+let op=document.getElementById("op").value;
+if(op==="/"&&b===0)return show("Cannot divide by zero.");
+show(({"+":a+b,"-":a-b,"*":a*b,"/":a/b})[op]);
+}
+function generatePassword(){
+let len=Math.max(4,Math.min(128,Number(document.getElementById("len").value)||16));
+let chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+if(document.getElementById("nums").checked)chars+="0123456789";
+if(document.getElementById("symbols").checked)chars+="!@#$%^&*()-_=+";
+let arr=new Uint32Array(len);crypto.getRandomValues(arr);
+show(Array.from(arr,x=>chars[x%chars.length]).join(""));
+}
+function copyResult(){
+navigator.clipboard.writeText(document.getElementById("result").textContent).then(()=>alert("Copied!"));
+}
+function calculateAge(){
+let d=new Date(document.getElementById("dob").value),now=new Date();
+if(!document.getElementById("dob").value||d>now)return show("Please enter a valid birth date.");
+let age=now.getFullYear()-d.getFullYear();
+let m=now.getMonth()-d.getMonth();
+if(m<0||(m===0&&now.getDate()<d.getDate()))age--;
+show("Your age is "+age+" years.");
+}
+function calculateBMI(){
+let w=Number(document.getElementById("weight").value),h=Number(document.getElementById("height").value)/100;
+if(w<=0||h<=0)return show("Enter valid weight and height.");
+let bmi=w/(h*h);
+show("Your BMI: "+bmi.toFixed(1)+" — "+(bmi<18.5?"Underweight":bmi<25?"Normal range":bmi<30?"Overweight":"Obesity range"));
+}
+function formatJSON(){
+try{show(JSON.stringify(JSON.parse(document.getElementById("txt").value),null,2));}
+catch(e){show("Invalid JSON: "+e.message);}
+}
+function minifyJSON(){
+try{show(JSON.stringify(JSON.parse(document.getElementById("txt").value)));}
+catch(e){show("Invalid JSON: "+e.message);}
+}
+</script>
+</body>
+</html>
