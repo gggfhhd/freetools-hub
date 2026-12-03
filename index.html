@@ -3,82 +3,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="FreeTools Hub offers free online PDF, image, text, calculator and developer tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FreeTools Hub provides free online PDF, image, text, calculator and developer tools. Fast, easy and secure.">
+<meta name="theme-color" content="#2563eb">
 <title>FreeTools Hub - Free Online Tools</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f6f8fc;color:#172033}
-header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7eaf0}
-.logo{font-size:25px;font-weight:bold;color:#2563eb}
-nav a{margin-left:20px;text-decoration:none;color:#334155}
-.hero{text-align:center;padding:75px 20px 45px;background:linear-gradient(135deg,#eaf2ff,#fff)}
-.hero h1{font-size:42px;margin:0 0 15px}
-.hero p{color:#64748b;font-size:18px}
-.search{width:min(520px,90%);padding:16px;border:1px solid #dce3ef;border-radius:12px;font-size:16px;margin-top:20px}
+:root{
+--bg:#f5f7fc;--card:#fff;--text:#172033;
+--muted:#64748b;--blue:#2563eb;--border:#e5eaf2;
+}
+body.dark{
+--bg:#101827;--card:#1c293b;--text:#f1f5f9;
+--muted:#a8b5c8;--blue:#60a5fa;--border:#334155;
+}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;color:var(--blue)}
+nav{display:flex;align-items:center;gap:20px}
+nav a,.footer a{color:var(--muted);text-decoration:none}
+nav a:hover,.footer a:hover{color:var(--blue)}
+#theme{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer}
+.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#dbeafe,#eff6ff)}
+body.dark .hero{background:linear-gradient(135deg,#172d4c,#1c293b)}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 18px;color:#172033}
+body.dark .hero h1{color:#f1f5f9}
+.hero p{font-size:18px;color:#64748b}
+.search{width:min(600px,95%);padding:17px;border:1px solid #dce3ef;border-radius:12px;font-size:16px;margin-top:22px;outline:none}
 .container{max-width:1150px;margin:45px auto;padding:0 20px}
-.section-title{font-size:25px;margin-bottom:22px}
+.section-title{font-size:27px;margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.tool{background:#fff;padding:25px;border-radius:15px;border:1px solid #e8edf5;transition:.2s}
-.tool:hover{transform:translateY(-5px);box-shadow:0 8px 25px #17203312}
-.tool .icon{font-size:32px}
-.tool h3{margin:15px 0 8px}
-.tool p{color:#64748b;line-height:1.5}
-.tool a{display:inline-block;margin-top:12px;color:#2563eb;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:30px;background:#fff;color:#64748b;margin-top:60px}
-@media(max-width:600px){header{padding:16px;flex-wrap:wrap;gap:12px}nav a{margin-left:8px;font-size:13px}.hero h1{font-size:32px}}
+.tool{background:var(--card);padding:25px;border-radius:16px;border:1px solid var(--border);transition:.2s}
+.tool:hover{transform:translateY(-5px);box-shadow:0 10px 30px #00000012}
+.icon{font-size:35px}
+.tool h3{margin:14px 0 9px}
+.tool p{color:var(--muted);line-height:1.6;min-height:45px}
+.tool a{display:inline-block;margin-top:10px;color:var(--blue);font-weight:bold;text-decoration:none}
+.category{margin-top:55px}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted)}
+.cta{text-align:center;background:var(--card);border:1px solid var(--border);padding:40px;border-radius:18px;margin-top:55px}
+.cta p{color:var(--muted)}
+.cta a{display:inline-block;background:var(--blue);color:white;padding:13px 22px;border-radius:10px;text-decoration:none}
+.footer{background:var(--card);border-top:1px solid var(--border);padding:35px 20px;text-align:center;color:var(--muted);margin-top:65px}
+.footer a{margin:8px}
+@media(max-width:650px){
+header{padding:15px;flex-wrap:wrap}
+nav{gap:12px;flex-wrap:wrap}
+nav a{font-size:13px}
+.hero{padding:60px 15px}
+.container{padding:0 15px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">FreeTools Hub</div>
+<div class="logo">⚡ FreeTools Hub</div>
 <nav>
 <a href="#">Home</a>
-<a href="#tools">Tools</a>
-<a href="#about">About</a>
+<a href="#tools">All Tools</a>
+<a href="advanced-tools.html">PDF & Images</a>
+<a href="about.html">About</a>
+<button id="theme" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
 </nav>
 </header>
 
 <section class="hero">
 <h1>All Your Free Tools in One Place</h1>
 <p>Simple, fast and powerful online tools. No registration required.</p>
-<input class="search" id="search" placeholder="Search for a tool..." oninput="filterTools()">
+<input class="search" id="search" placeholder="🔍 Search for a tool..." oninput="filterTools()" aria-label="Search tools">
 </section>
 
 <main class="container" id="tools">
-<h2 class="section-title">Explore Our Free Tools</h2>
-<div class="grid" id="toolGrid">
-<div class="tool"><div class="icon">📝</div><h3>Word Counter</h3><p>Count words and characters in your text.</p><a href="tools.html#word-counter">Use Tool →</a></div>
-<div class="tool"><div class="icon">🔠</div><h3>Text Case Converter</h3><p>Convert text to uppercase or lowercase.</p><a href="tools.html#text-case">Use Tool →</a></div>
-<div class="tool"><div class="icon">🔢</div><h3>Percentage Calculator</h3><p>Calculate percentages quickly.</p><a href="tools.html#percentage">Use Tool →</a></div>
-<div class="tool"><div class="icon">📏</div><h3>Length Converter</h3><p>Convert meters, kilometers and more.</p><a href="tools.html#length">Use Tool →</a></div>
-<div class="tool"><div class="icon">💱</div><h3>Temperature Converter</h3><p>Convert Celsius and Fahrenheit.</p><a href="tools.html#temperature">Use Tool →</a></div>
-<div class="tool"><div class="icon">🧮</div><h3>Calculator</h3><p>Perform basic mathematical calculations.</p><a href="tools.html#calculator">Use Tool →</a></div>
-<div class="tool"><div class="icon">🔐</div><h3>Password Generator</h3><p>Generate strong random passwords.</p><a href="tools.html#password">Use Tool →</a></div>
-<div class="tool"><div class="icon">📅</div><h3>Age Calculator</h3><p>Calculate your age from your birth date.</p><a href="tools.html#age">Use Tool →</a></div>
-<div class="tool"><div class="icon">📄</div><h3>JSON Formatter</h3><p>Discover tools for working with PDF files.</p><a href="tools.html#json">Use Tool →</a></div>
-<div class="tool"><div class="icon">🖼️</div><h3>Word Counter</h3><p>Count words and characters in your text.</p><a href="tools.html#word-counter">Use Tool →</a></div>
+
+<section class="category">
+<h2 class="section-title">📝 Text Tools</h2>
+<div class="grid">
+<div class="tool" data-name="word counter text words characters">
+<div class="icon">📝</div><h3>Word Counter</h3>
+<p>Count words, characters and sentences.</p>
+<a href="tools.html#word-counter">Use Tool →</a></div>
+
+<div class="tool" data-name="text case converter uppercase lowercase">
+<div class="icon">🔠</div><h3>Text Case Converter</h3>
+<p>Convert text to uppercase and lowercase.</p>
+<a href="tools.html#text-case">Use Tool →</a></div>
+
+<div class="tool" data-name="json formatter developer">
+<div class="icon">💻</div><h3>JSON Formatter</h3>
+<p>Format and validate JSON data.</p>
+<a href="tools.html#json">Use Tool →</a></div>
 </div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🧮 Calculators</h2>
+<div class="grid">
+<div class="tool" data-name="percentage calculator">
+<div class="icon">📊</div><h3>Percentage Calculator</h3>
+<p>Calculate percentages instantly.</p>
+<a href="tools.html#percentage">Use Tool →</a></div>
+
+<div class="tool" data-name="calculator math">
+<div class="icon">🧮</div><h3>Calculator</h3>
+<p>Perform basic math calculations.</p>
+<a href="tools.html#calculator">Use Tool →</a></div>
+
+<div class="tool" data-name="age calculator birthday">
+<div class="icon">📅</div><h3>Age Calculator</h3>
+<p>Calculate your age from your birth date.</p>
+<a href="tools.html#age">Use Tool →</a></div>
+
+<div class="tool" data-name="bmi body mass index health">
+<div class="icon">⚖️</div><h3>BMI Calculator</h3>
+<p>Calculate your body mass index.</p>
+<a href="tools.html#bmi">Use Tool →</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🔄 Conversion Tools</h2>
+<div class="grid">
+<div class="tool" data-name="length converter distance">
+<div class="icon">📏</div><h3>Length Converter</h3>
+<p>Convert meters, kilometers and miles.</p>
+<a href="tools.html#length">Use Tool →</a></div>
+
+<div class="tool" data-name="temperature converter celsius fahrenheit">
+<div class="icon">🌡️</div><h3>Temperature Converter</h3>
+<p>Convert Celsius, Fahrenheit and Kelvin.</p>
+<a href="tools.html#temperature">Use Tool →</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🔐 Security Tools</h2>
+<div class="grid">
+<div class="tool" data-name="password generator security random">
+<div class="icon">🔐</div><h3>Password Generator</h3>
+<p>Generate strong random passwords.</p>
+<a href="tools.html#password">Use Tool →</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">📄 PDF & Image Tools</h2>
+<div class="grid">
+<div class="tool" data-name="pdf merger merge combine pdf">
+<div class="icon">📄</div><h3>PDF Merger</h3>
+<p>Combine multiple PDF files into one.</p>
+<a href="advanced-tools.html">Use Tool →</a></div>
+
+<div class="tool" data-name="pdf splitter extract pages">
+<div class="icon">✂️</div><h3>PDF Splitter</h3>
+<p>Extract selected pages from PDF files.</p>
+<a href="advanced-tools.html">Use Tool →</a></div>
+
+<div class="tool" data-name="image compressor compress">
+<div class="icon">🗜️</div><h3>Image Compressor</h3>
+<p>Reduce image file size.</p>
+<a href="advanced-tools.html">Use Tool →</a></div>
+
+<div class="tool" data-name="image resizer resize">
+<div class="icon">📐</div><h3>Image Resizer</h3>
+<p>Change image dimensions easily.</p>
+<a href="advanced-tools.html">Use Tool →</a></div>
+
+<div class="tool" data-name="image converter jpg png webp">
+<div class="icon">🖼️</div><h3>Image Converter</h3>
+<p>Convert images between formats.</p>
+<a href="advanced-tools.html">Use Tool →</a></div>
+</div>
+</section>
+
+<div class="empty" id="empty">No tools found. Try another search.</div>
+
+<section class="cta">
+<h2>Free Tools. No Limits.</h2>
+<p>Useful online tools designed to make your everyday tasks easier.</p>
+<a href="advanced-tools.html">Explore PDF & Image Tools →</a>
+</section>
+
 </main>
 
-<footer id="about">
-<h3>FreeTools Hub</h3>
+<footer class="footer">
+<h3>⚡ FreeTools Hub</h3>
 <p>Free online tools for everyone.</p>
-<p>© 2026 FreeTools Hub. All rights reserved.</p>
 <p>
-<a href="about.html">About Us</a> |
-<a href="contact.html">Contact Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+<a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms of Service</a>
 </p>
+<p>© 2026 FreeTools Hub. All rights reserved.</p>
 </footer>
 
 <script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+const dark=document.body.classList.contains("dark");
+document.getElementById("theme").textContent=dark?"☀️":"🌙";
+try{localStorage.setItem("fth-theme",dark?"dark":"light")}catch(e){}
+}
+try{
+if(localStorage.getItem("fth-theme")==="dark"){
+document.body.classList.add("dark");
+document.getElementById("theme").textContent="☀️";
+}
+}catch(e){}
+
 function filterTools(){
-const q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.tool').forEach(tool=>{
-tool.style.display=tool.innerText.toLowerCase().includes(q)?'block':'none';
+const q=document.getElementById("search").value.toLowerCase().trim();
+let count=0;
+document.querySelectorAll(".tool").forEach(tool=>{
+const match=(tool.innerText+" "+tool.dataset.name).toLowerCase().includes(q);
+tool.style.display=match?"block":"none";
+if(match)count++;
 });
+document.querySelectorAll(".category").forEach(section=>{
+section.style.display=Array.from(section.querySelectorAll(".tool")).some(t=>t.style.display!=="none")?"block":"none";
+});
+document.getElementById("empty").style.display=count?"none":"block";
 }
 </script>
 </body>
